@@ -321,7 +321,7 @@ void OSCNode::timer_callback() {
         double thigh_kp = 100.0*thigh_factor; double thigh_kv = 10.0*thigh_factor;
 
         double shin_pos_target = 0.0;
-        double thigh_pos_target = 0.0; 
+        double thigh_pos_target = 0.55; 
 
         double rot_vel_target = 0.0; 
 
@@ -602,11 +602,6 @@ void OSCNode::publish_torque_command(bool safety_override_active_local,
     auto command_msg = std::make_unique<Command>(); 
     command_msg->master_gain = 1.0; 
     command_msg->motor_commands.resize(model::nu_size);
-
-    command_msg->wheel_commands.control_mode = 2;
-    command_msg->wheel_commands.velocity_setpoint = {20.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
-    command_msg->wheel_commands.kp = {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0};
-
 
     // --- 2. Determine Overall Mode and Populate Commands ---
     if (safety_override_active_local) {
